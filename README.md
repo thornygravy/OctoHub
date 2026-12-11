@@ -88,4 +88,4 @@ Use the `status` block in `config.yaml` to change the interval or turn it off.
 
 ## License
 
-[MIT](LICENSE)
+[AGPL-3.0](LICENSE)
