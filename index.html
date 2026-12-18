@@ -18,13 +18,16 @@ header{margin-bottom:52px}
 h1{letter-spacing:-.045em;margin:0}
 
 .printers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;padding-bottom:40px}
-.card{--printer:var(--accent);position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:170px;padding:18px 24px 24px 48px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,#202432 0%,#171a23 70%);color:inherit;text-decoration:none;transition:border-color .15s}
+.card{--printer:var(--accent);position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:181px;padding:24px 24px 29px 48px;border:1px solid var(--line);border-radius:22px;background:linear-gradient(155deg,#202432 0%,#171a23 70%);color:inherit;text-decoration:none;transition:border-color .15s}
 .card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:var(--printer)}
 .card:hover{border-color:color-mix(in srgb,var(--printer) 55%,var(--line))}
 .card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .name{font-size:1.8rem;letter-spacing:-.04em;margin:0 0 2px}
 .model{margin-top:14px;color:var(--muted);font-size:.95rem}
-.machine-icon{position:absolute;top:29px;right:34px;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:#ffffff08;border:1px solid #ffffff16;color:var(--printer)}
+.machine-icon{position:absolute;top:24px;right:34px;width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:#ffffff08;border:1px solid #ffffff16;color:var(--printer)}
+/* Pins the title's capital letters 35px from the top of the card in any font. Where supported, the title's top edge is trimmed to its caps,
+   so it sits exactly at the card's top padding. The 24px padding above is the fallback, tuned to Inter. */
+@supports (text-box-trim:trim-start){.card{padding-top:35px}.name{text-box-trim:trim-start;text-box-edge:cap alphabetic}}
 
 /* Reachability row. Filled green = online, hollow ring = anything else, so it never relies on color alone. */
 .status{display:flex;align-items:center;gap:8px;margin-top:auto;padding-top:20px;color:var(--muted);font-size:.9rem}
